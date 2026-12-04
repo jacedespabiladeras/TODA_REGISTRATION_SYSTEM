@@ -16,6 +16,7 @@ class Franchise extends Model
         'franchise_date',
         'expiration_date',
         'status',
+        'processed_by',
     ];
 
     protected $casts = [
@@ -36,6 +37,47 @@ class Franchise extends Model
     public function renewals(): HasMany
     {
         return $this->hasMany(FranchiseRenewal::class)->orderBy('id', 'desc');
+    }
+
+    public function processedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'processed_by');
+    }
+
+    public function processor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'processed_by');
+    }
+
+    public function mtopApplications(): HasMany
+    {
+        return $this->hasMany(MtopApplication::class)->orderByDesc('id');
+    }
+
+    public function mtopPermits(): HasMany
+    {
+        return $this->hasMany(MtopPermit::class)->orderByDesc('id');
+    }
+
+    /**
+     * Get the name of the staff/admin who processed the franchise or latest renewal.
+     * Displays 'Not Recorded' if no processor is recorded.
+     */
+    public function getProcessorNameAttribute(): string
+    {
+        // 1. If franchise has renewals, check the latest renewal's processor
+        $latestRenewal = $this->renewals->first();
+        if ($latestRenewal && $latestRenewal->processedBy) {
+            return $latestRenewal->processedBy->name;
+        }
+
+        // 2. Otherwise check the franchise's recorded processor
+        if ($this->processedBy) {
+            return $this->processedBy->name;
+        }
+
+        // 3. Fallback for legacy records without recorded processor
+        return 'Not Recorded';
     }
 
     /**

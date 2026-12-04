@@ -71,6 +71,53 @@
                                             @enderror
                                         </div>
                                         <div class="col-md-4">
+                                            <label for="status" class="form-label required-field">Registration Status <span class="text-danger">*</span></label>
+                                            <select 
+                                                name="status" 
+                                                id="status"
+                                                class="form-select @error('status') is-invalid @enderror" 
+                                                required
+                                            >
+                                                <option value="active" {{ old('status') === 'active' ? 'selected' : '' }}>Active</option>
+                                                <option value="inactive" {{ old('status') === 'inactive' ? 'selected' : '' }}>Inactive</option>
+                                            </select>
+                                            @error('status')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="franchise_number" class="form-label required-field">Franchise Number <span class="text-danger">*</span></label>
+                                            <input 
+                                                type="text" 
+                                                name="franchise_number" 
+                                                id="franchise_number"
+                                                class="form-control @error('franchise_number') is-invalid @enderror" 
+                                                placeholder="e.g. FRA-2026-001"
+                                                value="{{ old('franchise_number') }}"
+                                                required
+                                            >
+                                            @error('franchise_number')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="lto_number" class="form-label required-field">LTO Number <span class="text-danger">*</span></label>
+                                            <input 
+                                                type="text" 
+                                                name="lto_number" 
+                                                id="lto_number"
+                                                class="form-control @error('lto_number') is-invalid @enderror" 
+                                                placeholder="e.g. LTO-2026-8877"
+                                                value="{{ old('lto_number') }}"
+                                                required
+                                            >
+                                            @error('lto_number')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+
+                                        <div class="col-md-4">
                                             <label for="make" class="form-label">Make</label>
                                             <input 
                                                 type="text" 
@@ -110,21 +157,6 @@
                                                 value="{{ old('color') }}"
                                             >
                                             @error('color')
-                                                <div class="invalid-feedback">{{ $message }}</div>
-                                            @enderror
-                                        </div>
-                                        <div class="col-md-4">
-                                            <label for="status" class="form-label required-field">Registration Status <span class="text-danger">*</span></label>
-                                            <select 
-                                                name="status" 
-                                                id="status"
-                                                class="form-select @error('status') is-invalid @enderror" 
-                                                required
-                                            >
-                                                <option value="active" {{ old('status') === 'active' ? 'selected' : '' }}>Active</option>
-                                                <option value="inactive" {{ old('status') === 'inactive' ? 'selected' : '' }}>Inactive</option>
-                                            </select>
-                                            @error('status')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>

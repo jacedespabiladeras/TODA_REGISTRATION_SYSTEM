@@ -125,9 +125,24 @@
                                 {{-- OPERATOR DETAILS SECTION --}}
                                 <div class="mb-4">
                                     <h6 class="text-muted text-uppercase mb-3" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">
-                                        2. Contact Email & Status
+                                        2. TODA Association & Details
                                     </h6>
                                     <div class="row g-3">
+                                        <div class="col-md-12">
+                                            <label for="toda_association" class="form-label required-field">Operator's TODA Association <span class="text-danger">*</span></label>
+                                            <input 
+                                                type="text" 
+                                                name="toda_association" 
+                                                id="toda_association"
+                                                class="form-control @error('toda_association') is-invalid @enderror" 
+                                                placeholder="e.g. Bacon TODA Association"
+                                                value="{{ old('toda_association', $operator->toda_association) }}"
+                                                required
+                                            >
+                                            @error('toda_association')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
                                         <div class="col-md-6">
                                             <label for="email" class="form-label">Email Address</label>
                                             <input 

@@ -53,7 +53,15 @@
                                 <h5 class="fw-bold text-dark mb-1">
                                     {{ $vehicle->make }} {{ $vehicle->model }}
                                 </h5>
-                                <p class="text-muted small mb-3">Plate No: <code class="bg-light px-2 py-1 rounded text-dark fw-bold">{{ $vehicle->plate_number }}</code></p>
+                                <p class="text-muted small mb-1">Plate No: <code class="bg-light px-2 py-1 rounded text-dark fw-bold">{{ $vehicle->plate_number }}</code></p>
+                                @if($vehicle->franchise_number)
+                                    <p class="text-muted small mb-1">Franchise No: <code>{{ $vehicle->franchise_number }}</code></p>
+                                @endif
+                                @if($vehicle->lto_number)
+                                    <p class="text-muted small mb-3">LTO No: <code>{{ $vehicle->lto_number }}</code></p>
+                                @else
+                                    <div class="mb-3"></div>
+                                @endif
                                 
                                 <span class="badge px-3 py-2 text-uppercase mb-4" style="font-size: 12px; font-weight: 600; border-radius: 20px; {{ $badgeStyle }}">
                                     {{ $statusText }}
@@ -82,6 +90,14 @@
                                         <tr>
                                             <th class="text-muted py-2.5" style="width: 35%;">Vehicle ID</th>
                                             <td class="text-dark fw-bold py-2.5">{{ $vehicle->vehicle_id }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted py-2.5">Franchise Number</th>
+                                            <td class="text-dark py-2.5"><code>{{ $vehicle->franchise_number ?? 'N/A' }}</code></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted py-2.5">LTO Number</th>
+                                            <td class="text-dark py-2.5"><code>{{ $vehicle->lto_number ?? 'N/A' }}</code></td>
                                         </tr>
                                         <tr>
                                             <th class="text-muted py-2.5">Plate Number</th>

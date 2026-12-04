@@ -122,10 +122,51 @@
 
                                 <hr class="my-4 text-muted" style="opacity: 0.15;">
 
+                                {{-- TODA & IDENTIFICATION SECTION --}}
+                                <div class="mb-4">
+                                    <h6 class="text-muted text-uppercase mb-3" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">
+                                        2. TODA Association & Driver ID
+                                    </h6>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="driver_id_number" class="form-label required-field">Driver's ID Number <span class="text-danger">*</span></label>
+                                            <input 
+                                                type="text" 
+                                                name="driver_id_number" 
+                                                id="driver_id_number"
+                                                class="form-control @error('driver_id_number') is-invalid @enderror" 
+                                                placeholder="e.g. DRV-ID-12345"
+                                                value="{{ old('driver_id_number', $driver->driver_id_number) }}"
+                                                required
+                                            >
+                                            @error('driver_id_number')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="toda_association" class="form-label required-field">Driver's TODA Association <span class="text-danger">*</span></label>
+                                            <input 
+                                                type="text" 
+                                                name="toda_association" 
+                                                id="toda_association"
+                                                class="form-control @error('toda_association') is-invalid @enderror" 
+                                                placeholder="e.g. Sorsogon Central TODA"
+                                                value="{{ old('toda_association', $driver->toda_association) }}"
+                                                required
+                                            >
+                                            @error('toda_association')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <hr class="my-4 text-muted" style="opacity: 0.15;">
+
                                 {{-- DRIVER LICENSE INFORMATION SECTION --}}
                                 <div class="mb-4">
                                     <h6 class="text-muted text-uppercase mb-3" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">
-                                        2. Driver's License & Status
+                                        3. Driver's License & Status
                                     </h6>
                                     <div class="row g-3">
                                         <div class="col-md-4">

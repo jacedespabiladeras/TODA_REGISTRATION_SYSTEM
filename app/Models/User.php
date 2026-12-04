@@ -42,6 +42,11 @@ class User extends Authenticatable
         return $this->hasMany(FranchiseRenewal::class, 'processed_by');
     }
 
+    public function processedFranchises()
+    {
+        return $this->hasMany(Franchise::class, 'processed_by');
+    }
+
     public function assignedTodos()
     {
         return $this->hasMany(Todo::class, 'assigned_to');

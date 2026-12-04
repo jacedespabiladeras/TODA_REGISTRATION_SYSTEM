@@ -55,7 +55,7 @@
                                         type="text" 
                                         name="search" 
                                         class="form-control border-start-0 ps-0" 
-                                        placeholder="Search plate, engine, chassis, driver, operator..." 
+                                        placeholder="Search plate, franchise, LTO, engine, chassis, driver..." 
                                         value="{{ request('search') }}"
                                     >
                                 </div>
@@ -92,6 +92,7 @@
                                     <tr style="border-bottom: 2px solid #dee2e6;">
                                         <th class="ps-4 py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">Vehicle ID</th>
                                         <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">Plate No.</th>
+                                        <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">Franchise & LTO No.</th>
                                         <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">Make / Model / Color</th>
                                         <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">Driver Assignment</th>
                                         <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">Operator Assignment</th>
@@ -122,6 +123,10 @@
                                                 <strong>{{ $vehicle->vehicle_id }}</strong>
                                             </td>
                                             <td><code>{{ $vehicle->plate_number }}</code></td>
+                                            <td>
+                                                <div><small class="text-muted">Franchise:</small> <code>{{ $vehicle->franchise_number ?? 'N/A' }}</code></div>
+                                                <div><small class="text-muted">LTO:</small> <code>{{ $vehicle->lto_number ?? 'N/A' }}</code></div>
+                                            </td>
                                             <td>
                                                 <div class="fw-bold">{{ $vehicle->make }} {{ $vehicle->model }}</div>
                                                 <div class="text-muted small">{{ $vehicle->color ?? 'No Color' }} • {{ $vehicle->vehicle_type ?? 'Unspecified' }}</div>
@@ -208,7 +213,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="8" class="text-center py-5 text-muted">
+                                            <td colspan="9" class="text-center py-5 text-muted">
                                                 <i class="bi bi-car-front display-6 d-block mb-3 text-muted" style="opacity: 0.3;"></i>
                                                 No vehicles registered.
                                             </td>

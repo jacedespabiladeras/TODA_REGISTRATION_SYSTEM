@@ -55,7 +55,7 @@
                                         type="text" 
                                         name="search" 
                                         class="form-control border-start-0 ps-0" 
-                                        placeholder="Search by name, driver ID, license, contact..." 
+                                        placeholder="Search by name, driver ID, TODA, license, contact..." 
                                         value="{{ request('search') }}"
                                     >
                                 </div>
@@ -92,10 +92,14 @@
                                     <tr style="border-bottom: 2px solid #dee2e6;">
                                         <th class="ps-4 py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">Driver ID</th>
                                         <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">Full Name</th>
+                                        <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">TODA Association</th>
                                         <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">Contact</th>
                                         <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">License No.</th>
                                         <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">Expiration</th>
                                         <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">Status</th>
+                                        <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">MTOP Number</th>
+                                        <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">MTOP Validity Status</th>
+                                        <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">MTOP Expiration Date</th>
                                         <th class="py-3 text-uppercase text-muted" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">Date Registered</th>
                                         <th class="py-3 text-uppercase text-muted text-end pe-4" style="font-size: 11px; font-weight: 700; letter-spacing: 0.5px;">Actions</th>
                                     </tr>
@@ -124,12 +128,22 @@
                                         <tr style="border-bottom: 1px solid #e9ecef;">
                                             <td class="ps-4">
                                                 <strong>{{ $driver->driver_id }}</strong>
+                                                @if($driver->driver_id_number)
+                                                    <div class="text-muted small" title="Driver's ID Number">ID: <code>{{ $driver->driver_id_number }}</code></div>
+                                                @endif
                                             </td>
                                             <td>
                                                 <div class="fw-bold">{{ $driver->first_name }} {{ $driver->middle_name ? $driver->middle_name . ' ' : '' }}{{ $driver->last_name }}</div>
                                                 <div class="text-muted small" style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
                                                     {{ $driver->address }}
                                                 </div>
+                                            </td>
+                                            <td>
+                                                @if($driver->toda_association)
+                                                    <span class="badge bg-light text-dark border">{{ $driver->toda_association }}</span>
+                                                @else
+                                                    <span class="text-muted small">N/A</span>
+                                                @endif
                                             </td>
                                             <td>{{ $driver->contact_number }}</td>
                                             <td><code>{{ $driver->license_number }}</code></td>
@@ -140,6 +154,22 @@
                                                 <span class="badge px-2.5 py-1.5 text-uppercase" style="font-size: 11px; font-weight: 600; border-radius: 6px; {{ $statusText === 'Active' ? 'background-color: #d1e7dd; color: #0f5132;' : ($statusText === 'Expiring' ? 'background-color: #fff3cd; color: #664d03;' : 'background-color: #f8d7da; color: #842029;') }}">
                                                     {{ $statusText }}
                                                 </span>
+                                            </td>
+                                            @php $mtop = $driver->mtop_summary; @endphp
+                                            <td>
+                                                @if($mtop['mtop_number'])
+                                                    <code>{{ $mtop['mtop_number'] }}</code>
+                                                @else
+                                                    <span class="text-muted small">—</span>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                <span class="badge px-2.5 py-1.5 text-uppercase" style="font-size: 11px; font-weight: 600; border-radius: 6px; {{ $mtop['badge_style'] }}">
+                                                    {{ $mtop['status'] }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                {{ $mtop['expiration_date'] ? $mtop['expiration_date']->format('M d, Y') : '—' }}
                                             </td>
                                             <td>{{ $driver->created_at->format('M d, Y') }}</td>
                                             <td class="text-end pe-4">
@@ -196,7 +226,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="8" class="text-center py-5 text-muted">
+                                            <td colspan="12" class="text-center py-5 text-muted">
                                                 <i class="bi bi-people-fill display-6 d-block mb-3 text-muted" style="opacity: 0.3;"></i>
                                                 No drivers found.
                                             </td>

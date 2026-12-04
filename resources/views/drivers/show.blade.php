@@ -53,7 +53,15 @@
                                 <h5 class="fw-bold text-dark mb-1">
                                     {{ $driver->first_name }} {{ $driver->middle_name ? $driver->middle_name . ' ' : '' }}{{ $driver->last_name }}
                                 </h5>
-                                <p class="text-muted small mb-3">Driver ID: {{ $driver->driver_id }}</p>
+                                <p class="text-muted small mb-1">Driver ID: {{ $driver->driver_id }}</p>
+                                @if($driver->driver_id_number)
+                                    <p class="text-muted small mb-1">ID No: <code>{{ $driver->driver_id_number }}</code></p>
+                                @endif
+                                @if($driver->toda_association)
+                                    <p class="text-primary small mb-3"><i class="bi bi-geo-alt-fill me-1"></i>{{ $driver->toda_association }}</p>
+                                @else
+                                    <div class="mb-3"></div>
+                                @endif
                                 
                                 <span class="badge px-3 py-2 text-uppercase mb-4" style="font-size: 12px; font-weight: 600; border-radius: 20px; {{ $badgeStyle }}">
                                     {{ $statusText }}
@@ -82,6 +90,14 @@
                                         <tr>
                                             <th class="text-muted py-2.5" style="width: 30%;">Driver ID</th>
                                             <td class="text-dark fw-bold py-2.5">{{ $driver->driver_id }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted py-2.5">Driver's ID Number</th>
+                                            <td class="text-dark py-2.5"><code>{{ $driver->driver_id_number ?? 'N/A' }}</code></td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted py-2.5">Driver's TODA Association</th>
+                                            <td class="text-dark py-2.5"><span class="badge bg-light text-dark border">{{ $driver->toda_association ?? 'N/A' }}</span></td>
                                         </tr>
                                         <tr>
                                             <th class="text-muted py-2.5">First Name</th>
@@ -132,6 +148,9 @@
                         </div>
                     </div>
                     
+                    {{-- MTOP INFORMATION SECTION --}}
+                    @include('partials.mtop-profile-section', ['entity' => $driver])
+
                     {{-- ASSIGNED VEHICLES CARD --}}
                     <div class="col-12 mt-4">
                         <div class="card border-0 shadow-sm">

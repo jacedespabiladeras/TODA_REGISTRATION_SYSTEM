@@ -22,6 +22,8 @@ class VehicleController extends Controller
             $query->where(function($q) use ($search) {
                 $q->where('plate_number', 'like', "%{$search}%")
                   ->orWhere('vehicle_id', 'like', "%{$search}%")
+                  ->orWhere('franchise_number', 'like', "%{$search}%")
+                  ->orWhere('lto_number', 'like', "%{$search}%")
                   ->orWhere('motor_number', 'like', "%{$search}%")
                   ->orWhere('chassis_number', 'like', "%{$search}%")
                   ->orWhere('vehicle_type', 'like', "%{$search}%")
@@ -88,6 +90,8 @@ class VehicleController extends Controller
     {
         $request->validate([
             'plate_number' => 'required|string|max:50|unique:vehicles,plate_number',
+            'franchise_number' => 'required|string|max:100',
+            'lto_number' => 'required|string|max:100',
             'make' => 'nullable|string|max:255',
             'model' => 'nullable|string|max:255',
             'color' => 'nullable|string|max:255',
@@ -148,6 +152,8 @@ class VehicleController extends Controller
     {
         $request->validate([
             'plate_number' => 'required|string|max:50|unique:vehicles,plate_number,' . $vehicle->id,
+            'franchise_number' => 'required|string|max:100',
+            'lto_number' => 'required|string|max:100',
             'make' => 'nullable|string|max:255',
             'model' => 'nullable|string|max:255',
             'color' => 'nullable|string|max:255',

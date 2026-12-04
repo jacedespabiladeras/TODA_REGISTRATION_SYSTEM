@@ -243,17 +243,17 @@
             </a>
 
 
-            {{-- REPORTS OUTPUT --}}
+            {{-- MTOP APPLICATION AND REGISTRATION --}}
 
             <a
-                href="{{ route('reports.output') }}"
-                class="sidebar-link"
+                href="{{ route('mtop.index') }}"
+                class="sidebar-link {{ request()->routeIs('mtop.*') ? 'active' : '' }}"
             >
 
-                <i class="bi bi-file-earmark-bar-graph"></i>
+                <i class="bi bi-card-checklist"></i>
 
                 <span>
-                    Reports Output
+                    MTOP Application and Registration
                 </span>
 
             </a>

@@ -12,13 +12,14 @@ class OperatorController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Operator::query();
+        $query = Operator::with(['mtopApplications.franchise', 'mtopApplications.permit', 'mtopApplications.vehicle']);
 
         // Search filter
         if ($request->filled('search')) {
             $search = $request->input('search');
             $query->where(function($q) use ($search) {
                 $q->where('operator_id', 'like', "%{$search}%")
+                  ->orWhere('toda_association', 'like', "%{$search}%")
                   ->orWhere('first_name', 'like', "%{$search}%")
                   ->orWhere('middle_name', 'like', "%{$search}%")
                   ->orWhere('last_name', 'like', "%{$search}%")
@@ -54,6 +55,7 @@ class OperatorController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'toda_association' => 'required|string|max:255',
             'first_name' => 'required|string|max:255',
             'middle_name' => 'nullable|string|max:255',
             'last_name' => 'required|string|max:255',
@@ -90,8 +92,14 @@ class OperatorController extends Controller
      */
     public function show(Operator $operator)
     {
-        // Load associated vehicles
-        $operator->load('vehicles');
+        // Load associated vehicles and MTOP history
+        $operator->load([
+            'vehicles',
+            'mtopApplications.franchise',
+            'mtopApplications.vehicle',
+            'mtopApplications.permit',
+            'mtopApplications.reviewedBy',
+        ]);
         return view('operators.show', compact('operator'));
     }
 
@@ -109,6 +117,7 @@ class OperatorController extends Controller
     public function update(Request $request, Operator $operator)
     {
         $request->validate([
+            'toda_association' => 'required|string|max:255',
             'first_name' => 'required|string|max:255',
             'middle_name' => 'nullable|string|max:255',
             'last_name' => 'required|string|max:255',
@@ -144,6 +153,11 @@ class OperatorController extends Controller
             $franchiseCount = \DB::table('franchises')->where('operator_id', $operator->id)->count();
             if ($franchiseCount > 0) {
                 return back()->with('error', 'Cannot delete this operator because they are linked to one or more franchises. Please delete the associated franchises first.');
+            }
+
+            $mtopCount = \DB::table('mtop_applications')->where('operator_id', $operator->id)->count();
+            if ($mtopCount > 0) {
+                return back()->with('error', 'Cannot delete this operator because they have existing MTOP application or permit records.');
             }
 
             $operator->delete();

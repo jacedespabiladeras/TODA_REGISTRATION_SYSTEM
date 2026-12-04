@@ -132,10 +132,11 @@ class RenewalController extends Controller
                 'processed_by' => auth()->id(),
             ]);
 
-            // 2. Update franchise expiration date and active status
+            // 2. Update franchise expiration date, active status, and latest processor
             $franchise->update([
                 'expiration_date' => $request->new_expiration_date,
                 'status' => 'active',
+                'processed_by' => auth()->id(),
             ]);
         });
 

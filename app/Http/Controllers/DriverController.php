@@ -13,13 +13,15 @@ class DriverController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Driver::query();
+        $query = Driver::with(['mtopApplications.franchise', 'mtopApplications.permit', 'mtopApplications.vehicle']);
 
         // Search filter
         if ($request->filled('search')) {
             $search = $request->input('search');
             $query->where(function($q) use ($search) {
                 $q->where('driver_id', 'like', "%{$search}%")
+                  ->orWhere('driver_id_number', 'like', "%{$search}%")
+                  ->orWhere('toda_association', 'like', "%{$search}%")
                   ->orWhere('first_name', 'like', "%{$search}%")
                   ->orWhere('middle_name', 'like', "%{$search}%")
                   ->orWhere('last_name', 'like', "%{$search}%")
@@ -77,6 +79,8 @@ class DriverController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'driver_id_number' => 'required|string|max:100',
+            'toda_association' => 'required|string|max:255',
             'first_name' => 'required|string|max:255',
             'middle_name' => 'nullable|string|max:255',
             'last_name' => 'required|string|max:255',
@@ -114,8 +118,14 @@ class DriverController extends Controller
      */
     public function show(Driver $driver)
     {
-        // Load associated vehicles
-        $driver->load('vehicles');
+        // Load associated vehicles and MTOP history
+        $driver->load([
+            'vehicles',
+            'mtopApplications.franchise',
+            'mtopApplications.vehicle',
+            'mtopApplications.permit',
+            'mtopApplications.reviewedBy',
+        ]);
         return view('drivers.show', compact('driver'));
     }
 
@@ -133,6 +143,8 @@ class DriverController extends Controller
     public function update(Request $request, Driver $driver)
     {
         $request->validate([
+            'driver_id_number' => 'required|string|max:100',
+            'toda_association' => 'required|string|max:255',
             'first_name' => 'required|string|max:255',
             'middle_name' => 'nullable|string|max:255',
             'last_name' => 'required|string|max:255',

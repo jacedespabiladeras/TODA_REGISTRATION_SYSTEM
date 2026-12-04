@@ -175,7 +175,10 @@ class FranchiseController extends Controller
             'status' => 'required|in:active,expired,cancelled',
         ]);
 
-        Franchise::create($request->all());
+        $data = $request->all();
+        $data['processed_by'] = auth()->id();
+
+        Franchise::create($data);
 
         return redirect()->route('franchises.index')
             ->with('success', 'Franchise successfully registered.');

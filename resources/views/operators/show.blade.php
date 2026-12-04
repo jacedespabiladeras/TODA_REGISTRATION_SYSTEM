@@ -32,7 +32,12 @@
                                 <h5 class="fw-bold text-dark mb-1">
                                     {{ $operator->first_name }} {{ $operator->middle_name ? $operator->middle_name . ' ' : '' }}{{ $operator->last_name }}
                                 </h5>
-                                <p class="text-muted small mb-3">Operator ID: {{ $operator->operator_id }}</p>
+                                <p class="text-muted small mb-1">Operator ID: {{ $operator->operator_id }}</p>
+                                @if($operator->toda_association)
+                                    <p class="text-primary small mb-3"><i class="bi bi-geo-alt-fill me-1"></i>{{ $operator->toda_association }}</p>
+                                @else
+                                    <div class="mb-3"></div>
+                                @endif
                                 
                                 <span class="badge px-3 py-2 text-uppercase mb-4" style="font-size: 12px; font-weight: 600; border-radius: 20px; {{ $operator->status === 'active' ? 'background-color: #d1e7dd; color: #0f5132;' : 'background-color: #f8d7da; color: #842029;' }}">
                                     {{ $operator->status }}
@@ -61,6 +66,10 @@
                                         <tr>
                                             <th class="text-muted py-2.5" style="width: 30%;">Operator ID</th>
                                             <td class="text-dark fw-bold py-2.5">{{ $operator->operator_id }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted py-2.5">Operator's TODA Association</th>
+                                            <td class="text-dark py-2.5"><span class="badge bg-light text-dark border">{{ $operator->toda_association ?? 'N/A' }}</span></td>
                                         </tr>
                                         <tr>
                                             <th class="text-muted py-2.5">First Name</th>
@@ -96,6 +105,9 @@
                         </div>
                     </div>
                     
+                    {{-- MTOP INFORMATION SECTION --}}
+                    @include('partials.mtop-profile-section', ['entity' => $operator])
+
                     {{-- ASSIGNED VEHICLES CARD --}}
                     <div class="col-12 mt-4">
                         <div class="card border-0 shadow-sm">

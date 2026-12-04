@@ -11,6 +11,7 @@ use App\Http\Controllers\MemberController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TodoController;
+use App\Http\Controllers\MtopApplicationController;
 
 use Illuminate\Support\Facades\Route;
 
@@ -229,6 +230,12 @@ Route::middleware(['auth', 'role:admin,staff'])->group(function () {
     Route::get('/reports', [ReportController::class, 'index'])
         ->name('reports.index');
 
+    Route::get('/reports/pdf', [ReportController::class, 'downloadPdf'])
+        ->name('reports.pdf');
+
+    Route::post('/reports/email', [ReportController::class, 'sendEmail'])
+        ->name('reports.email');
+
     /*
     |--------------------------------------------------------------
     | TO DO'S (COMPLETION TOGGLE)
@@ -302,6 +309,29 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('/reports/output', [ReportController::class, 'output'])
         ->name('reports.output');
+
+
+    /*
+    |--------------------------------------------------------------
+    | MTOP APPLICATION AND REGISTRATION (ADMIN ONLY)
+    |--------------------------------------------------------------
+    */
+
+    Route::prefix('mtop')->name('mtop.')->group(function () {
+        Route::get('/', [MtopApplicationController::class, 'index'])->name('index');
+        Route::get('/create', [MtopApplicationController::class, 'create'])->name('create');
+        Route::post('/', [MtopApplicationController::class, 'store'])->name('store');
+        Route::get('/documents/{document}/preview', [MtopApplicationController::class, 'previewDocument'])->name('documents.preview');
+        Route::get('/documents/{document}/download', [MtopApplicationController::class, 'downloadDocument'])->name('documents.download');
+        Route::patch('/documents/{document}/verify', [MtopApplicationController::class, 'verifyDocument'])->name('documents.verify');
+        Route::get('/{mtop}', [MtopApplicationController::class, 'show'])->name('show');
+        Route::get('/{mtop}/edit', [MtopApplicationController::class, 'edit'])->name('edit');
+        Route::put('/{mtop}', [MtopApplicationController::class, 'update'])->name('update');
+        Route::post('/{mtop}/approve', [MtopApplicationController::class, 'approve'])->name('approve');
+        Route::post('/{mtop}/reject', [MtopApplicationController::class, 'reject'])->name('reject');
+        Route::get('/{mtop}/print', [MtopApplicationController::class, 'print'])->name('print');
+        Route::delete('/{mtop}', [MtopApplicationController::class, 'destroy'])->name('destroy');
+    });
 
 });
 
