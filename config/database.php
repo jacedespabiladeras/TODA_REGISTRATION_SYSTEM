@@ -57,10 +57,7 @@ return [
 
             // TiDB Cloud SSL/TLS configuration
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env(
-                    'MYSQL_ATTR_SSL_CA',
-                    '/etc/ssl/certs/ca-certificates.crt'
-                ),
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
         ],
 
@@ -87,10 +84,7 @@ return [
             'engine' => null,
 
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                PDO::MYSQL_ATTR_SSL_CA => env(
-                    'MYSQL_ATTR_SSL_CA',
-                    '/etc/ssl/certs/ca-certificates.crt'
-                ),
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
         ],
 
