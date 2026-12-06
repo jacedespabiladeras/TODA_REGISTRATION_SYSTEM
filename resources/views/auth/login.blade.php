@@ -5,23 +5,51 @@
         body {
             margin: 0;
             font-family: Arial, Helvetica, sans-serif;
-            background: #f4f6f8;
+            background: #0b192c;
             color: #0f172a;
         }
 
         .government-page {
             min-height: 100vh;
+            position: relative;
         }
 
         .login-page {
+            position: relative;
+            isolation: isolate;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 30px 15px;
+            background-color: #0b192c;
+        }
+
+        .login-page::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("{{ asset('images/sorsogon-city-hall-sunset.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.28;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .login-page::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(9, 20, 36, 0.25) 0%, rgba(9, 20, 36, 0.48) 100%);
+            z-index: -1;
+            pointer-events: none;
         }
 
         .login-wrapper {
+            position: relative;
+            z-index: 1;
             width: 100%;
             max-width: 420px;
         }
@@ -40,27 +68,30 @@
             height: 200px;
             object-fit: contain;
             margin-bottom: 10px;
-            
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
         }
 
         .city-name {
             font-size: 25px;
             font-weight: 700;
-            color: #0b2342;
+            color: #ffffff;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
             margin: 0;
         }
 
         .city-government {
             font-size: 14px;
-            color: #334155;
+            color: #e2e8f0;
             font-weight: 600;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
             margin-top: 3px;
         }
 
         .portal-name {
             font-size: 13.5px;
-            color: #475569;
+            color: #cbd5e1;
             font-weight: 500;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
             margin-top: 10px;
         }
 
@@ -69,11 +100,11 @@
         ========================= */
 
         .login-card {
-            background: white;
-            border: 1px solid #e2e8f0;
+            background: rgba(255, 255, 255, 0.97);
+            border: 1px solid rgba(226, 232, 240, 0.9);
             border-radius: 8px;
             padding: 30px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
         }
 
         .login-heading {
@@ -241,14 +272,15 @@
             margin-top: 20px;
 
             font-size: 13.5px;
-            color: #1d4ed8;
+            color: #93c5fd;
             font-weight: 600;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 
             text-decoration: none;
         }
 
         .home-link:hover {
-            color: #1e40af;
+            color: #bfdbfe;
             text-decoration: underline;
         }
 
@@ -262,18 +294,35 @@
             margin-top: 22px;
 
             font-size: 12.5px;
-            color: #475569;
+            color: #cbd5e1;
             font-weight: 500;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
         }
 
         .government-footer a {
-            color: #1d4ed8;
+            color: #93c5fd;
             font-weight: 600;
             text-decoration: none;
         }
 
         .government-footer a:hover {
+            color: #bfdbfe;
             text-decoration: underline;
+        }
+
+        @media (max-width: 576px) {
+            .login-page {
+                padding: 20px 12px;
+            }
+
+            .city-logo {
+                width: 150px;
+                height: 150px;
+            }
+
+            .login-card {
+                padding: 24px 20px;
+            }
         }
 
         /* =========================
