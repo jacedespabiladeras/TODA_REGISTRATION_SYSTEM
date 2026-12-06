@@ -15,7 +15,9 @@ RUN npm run build
 FROM php:8.3-apache
 
 # Install required system packages
+
 RUN apt-get update && apt-get install -y \
+    ca-certificates \
     git \
     unzip \
     libzip-dev \
@@ -26,17 +28,18 @@ RUN apt-get update && apt-get install -y \
     libfreetype6-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install \
-       pdo_mysql \
-       mbstring \
-       bcmath \
-       exif \
-       pcntl \
-       intl \
-       zip \
-       gd \
-       opcache \
+    pdo_mysql \
+    mbstring \
+    bcmath \
+    exif \
+    pcntl \
+    intl \
+    zip \
+    gd \
+    opcache \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
+
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
