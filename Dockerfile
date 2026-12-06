@@ -1,5 +1,7 @@
 
-# Stage 1: Build frontend assets
+# ==========================================
+# STAGE 1: BUILD FRONTEND ASSETS
+# ==========================================
 FROM node:22-alpine AS frontend
 
 WORKDIR /app
@@ -11,11 +13,12 @@ COPY . .
 RUN npm run build
 
 
-# Stage 2: Laravel application
+# ==========================================
+# STAGE 2: LARAVEL APPLICATION
+# ==========================================
 FROM php:8.3-apache
 
-# Install required system packages
-
+# Install required system packages and SSL certificates
 RUN apt-get update && apt-get install -y \
     ca-certificates \
     git \
@@ -26,6 +29,7 @@ RUN apt-get update && apt-get install -y \
     libpng-dev \
     libjpeg62-turbo-dev \
     libfreetype6-dev \
+    && update-ca-certificates \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install \
     pdo_mysql \
@@ -41,41 +45,66 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 
-# Install Composer
+# ==========================================
+# INSTALL COMPOSER
+# ==========================================
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Set Laravel working directory
+
+# ==========================================
+# LARAVEL WORKING DIRECTORY
+# ==========================================
 WORKDIR /var/www/html
+
 
 # Copy Laravel application
 COPY . .
 
-# Copy built frontend assets
+
+# Copy compiled frontend assets
 COPY --from=frontend /app/public/build ./public/build
 
-# Install production PHP dependencies
+
+# ==========================================
+# INSTALL PRODUCTION DEPENDENCIES
+# ==========================================
 RUN composer install \
     --no-dev \
     --no-interaction \
     --prefer-dist \
-    --optimize-autoloader
+    --optimize-autoloader \
+    --no-progress
 
-# Configure Apache for Render
+
+# ==========================================
+# APACHE CONFIGURATION FOR RENDER
+# ==========================================
 RUN sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
     && sed -i 's/:80>/:10000>/' /etc/apache2/sites-available/000-default.conf \
     && sed -i 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf \
     && printf '\n<Directory /var/www/html/public>\nAllowOverride All\nRequire all granted\n</Directory>\n' >> /etc/apache2/apache2.conf \
     && a2enmod rewrite headers
 
-# Set Laravel permissions
-RUN mkdir -p storage/framework/cache \
+
+# ==========================================
+# LARAVEL STORAGE PERMISSIONS
+# ==========================================
+RUN mkdir -p \
+    storage/framework/cache \
     storage/framework/sessions \
     storage/framework/views \
     bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 
-# Render web service port
+
+# ==========================================
+# RENDER PORT
+# ==========================================
 EXPOSE 10000
 
+
+# ==========================================
+# START APACHE
+# ==========================================
 CMD ["apache2-foreground"]
