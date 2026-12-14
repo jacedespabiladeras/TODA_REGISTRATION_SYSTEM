@@ -6,7 +6,6 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
@@ -48,6 +47,11 @@ class ProfileController extends Controller
                 'mimes:jpg,jpeg,png,webp',
                 'max:2048',
             ],
+        ], [
+            'profile_picture.uploaded' => 'The profile photo failed to upload. Please choose a valid image up to 2MB.',
+            'profile_picture.image' => 'The uploaded file must be a valid image.',
+            'profile_picture.mimes' => 'The profile photo must be a JPG, JPEG, PNG, or WEBP image.',
+            'profile_picture.max' => 'The profile photo may not be larger than 2MB.',
         ]);
 
 
@@ -68,20 +72,7 @@ class ProfileController extends Controller
         */
 
         if ($request->hasFile('profile_picture')) {
-
-            // Delete old profile picture
-            if ($user->profile_picture) {
-                Storage::disk('public')->delete(
-                    $user->profile_picture
-                );
-            }
-
-            // Store new picture
-            $path = $request
-                ->file('profile_picture')
-                ->store('profile-pictures', 'public');
-
-            $user->profile_picture = $path;
+            $user->saveProfilePicture($request->file('profile_picture'));
         }
 
 

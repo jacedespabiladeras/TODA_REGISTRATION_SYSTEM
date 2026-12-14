@@ -7,7 +7,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -58,20 +57,18 @@ class SettingsController extends Controller
                 'mimes:jpg,jpeg,png,webp',
                 'max:2048',
             ],
+        ], [
+            'profile_picture.uploaded' => 'The profile photo failed to upload. Please choose a valid image up to 2MB.',
+            'profile_picture.image' => 'The uploaded file must be a valid image.',
+            'profile_picture.mimes' => 'The profile photo must be a JPG, JPEG, PNG, or WEBP image.',
+            'profile_picture.max' => 'The profile photo may not be larger than 2MB.',
         ]);
 
         $user->name = $validated['name'];
         $user->email = $validated['email'];
 
         if ($request->hasFile('profile_picture')) {
-            // Delete old profile picture if exists in storage
-            if ($user->profile_picture && Storage::disk('public')->exists($user->profile_picture)) {
-                Storage::disk('public')->delete($user->profile_picture);
-            }
-
-            // Store new profile picture in storage/app/public/profile-pictures
-            $path = $request->file('profile_picture')->store('profile-pictures', 'public');
-            $user->profile_picture = $path;
+            $user->saveProfilePicture($request->file('profile_picture'));
         }
 
         $user->save();
@@ -86,11 +83,7 @@ class SettingsController extends Controller
     {
         $user = $request->user();
 
-        if ($user->profile_picture && Storage::disk('public')->exists($user->profile_picture)) {
-            Storage::disk('public')->delete($user->profile_picture);
-        }
-
-        $user->profile_picture = null;
+        $user->clearProfilePicture();
         $user->save();
 
         return redirect()->route('settings', ['tab' => 'profile'])->with('status', 'Profile photo removed successfully.');

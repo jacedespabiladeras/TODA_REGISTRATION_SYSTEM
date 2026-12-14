@@ -13,7 +13,9 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TodoController;
 use App\Http\Controllers\MtopApplicationController;
 
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 
 /*
@@ -26,6 +28,34 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return redirect()->route('login');
 });
+
+// Serve persistent profile pictures stored in TiDB Cloud when ephemeral container storage is cleared
+Route::get('/storage/profile-pictures/{filename}', function (string $filename) {
+    $relativePath = 'profile-pictures/' . $filename;
+
+    if (Storage::disk('public')->exists($relativePath)) {
+        return Storage::disk('public')->response($relativePath, null, [
+            'Cache-Control' => 'public, max-age=86400',
+        ]);
+    }
+
+    $user = User::where('profile_picture', $relativePath)->first();
+    if (!$user || !$user->profile_picture_data) {
+        abort(404);
+    }
+
+    $binary = base64_decode($user->profile_picture_data, true);
+    if ($binary === false) {
+        abort(404);
+    }
+
+    Storage::disk('public')->put($relativePath, $binary);
+
+    return response($binary, 200, [
+        'Content-Type' => $user->profile_picture_mime ?: 'image/jpeg',
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+})->where('filename', '[A-Za-z0-9._-]+')->name('profile-picture.show');
 
 
 /*

@@ -87,15 +87,18 @@ RUN sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
 
 
 # ==========================================
-# LARAVEL STORAGE PERMISSIONS
+# PHP UPLOAD LIMITS & LARAVEL STORAGE
 # ==========================================
-RUN mkdir -p \
+RUN printf 'upload_max_filesize=10M\npost_max_size=12M\n' > /usr/local/etc/php/conf.d/uploads.ini \
+    && mkdir -p \
+    storage/app/public/profile-pictures \
     storage/framework/cache \
     storage/framework/sessions \
     storage/framework/views \
     bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache \
-    && chmod -R 775 storage bootstrap/cache
+    && chmod -R 775 storage bootstrap/cache \
+    && ln -sfn /var/www/html/storage/app/public /var/www/html/public/storage
 
 
 # ==========================================
