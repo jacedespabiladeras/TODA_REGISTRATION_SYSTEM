@@ -153,47 +153,45 @@
                                                     <a href="{{ route('operators.edit', $operator->id) }}" class="btn btn-sm btn-outline-secondary" title="Edit Info">
                                                         <i class="bi bi-pencil"></i> Edit
                                                     </a>
-                                                    @if(auth()->user()->role?->name === 'admin')
-                                                        <button 
-                                                            type="button" 
-                                                            class="btn btn-sm btn-outline-danger" 
-                                                            title="Delete Record"
-                                                            data-bs-toggle="modal" 
-                                                            data-bs-target="#deleteModal{{ $operator->id }}"
-                                                        >
-                                                            <i class="bi bi-trash"></i> Delete
-                                                        </button>
+                                                    <button 
+                                                        type="button" 
+                                                        class="btn btn-sm btn-outline-warning text-dark" 
+                                                        title="Archive Record"
+                                                        data-bs-toggle="modal" 
+                                                        data-bs-target="#archiveModal{{ $operator->id }}"
+                                                    >
+                                                        <i class="bi bi-archive"></i> Archive
+                                                    </button>
 
-                                                        {{-- DELETE MODAL --}}
-                                                        <div class="modal fade" id="deleteModal{{ $operator->id }}" tabindex="-1" aria-hidden="true" style="text-align: left;">
-                                                            <div class="modal-dialog modal-dialog-centered">
-                                                                <div class="modal-content border-0 shadow-lg">
-                                                                    <div class="modal-header bg-danger text-white">
-                                                                        <h5 class="modal-title d-flex align-items-center gap-2">
-                                                                            <i class="bi bi-exclamation-triangle-fill"></i>
-                                                                            Confirm Delete
-                                                                        </h5>
-                                                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                                    </div>
-                                                                    <div class="modal-body p-4">
-                                                                        <p class="mb-1">Are you sure you want to delete this operator?</p>
-                                                                        <h6 class="text-dark fw-bold">{{ $operator->first_name }} {{ $operator->last_name }} ({{ $operator->operator_id }})</h6>
-                                                                        <p class="text-muted small mt-2 mb-0">This action cannot be undone and will permanently remove this record from the database.</p>
-                                                                    </div>
-                                                                    <div class="modal-footer bg-light">
-                                                                        <button type="button" class="btn btn-secondary px-3" data-bs-dismiss="modal">Cancel</button>
-                                                                        <form method="POST" action="{{ route('operators.destroy', $operator->id) }}" class="d-inline">
-                                                                            @csrf
-                                                                            @method('DELETE')
-                                                                            <button type="submit" class="btn btn-danger px-3">
-                                                                                Delete
-                                                                            </button>
-                                                                        </form>
-                                                                    </div>
+                                                    {{-- ARCHIVE MODAL --}}
+                                                    <div class="modal fade" id="archiveModal{{ $operator->id }}" tabindex="-1" aria-hidden="true" style="text-align: left;">
+                                                        <div class="modal-dialog modal-dialog-centered">
+                                                            <div class="modal-content border-0 shadow-lg">
+                                                                <div class="modal-header bg-warning text-dark">
+                                                                    <h5 class="modal-title d-flex align-items-center gap-2">
+                                                                        <i class="bi bi-archive-fill"></i>
+                                                                        Confirm Archive
+                                                                    </h5>
+                                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                </div>
+                                                                <div class="modal-body p-4">
+                                                                    <p class="mb-1">Are you sure you want to archive this operator?</p>
+                                                                    <h6 class="text-dark fw-bold">{{ $operator->first_name }} {{ $operator->last_name }} ({{ $operator->operator_id }})</h6>
+                                                                    <p class="text-muted small mt-2 mb-0">This record will be moved to Archived Data and can be restored later.</p>
+                                                                </div>
+                                                                <div class="modal-footer bg-light">
+                                                                    <button type="button" class="btn btn-secondary px-3" data-bs-dismiss="modal">Cancel</button>
+                                                                    <form method="POST" action="{{ route('operators.destroy', $operator->id) }}" class="d-inline">
+                                                                        @csrf
+                                                                        @method('DELETE')
+                                                                        <button type="submit" class="btn btn-warning text-dark fw-semibold px-3">
+                                                                            Archive
+                                                                        </button>
+                                                                    </form>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    @endif
+                                                    </div>
                                                 </div>
                                             </td>
                                         </tr>

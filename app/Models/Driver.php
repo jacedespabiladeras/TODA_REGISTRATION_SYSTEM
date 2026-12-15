@@ -4,10 +4,11 @@ namespace App\Models;
 
 use App\Models\Traits\HasMtopStatus;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Driver extends Model
 {
-    use HasMtopStatus;
+    use HasMtopStatus, SoftDeletes;
 
     protected $fillable = [
         'driver_id',

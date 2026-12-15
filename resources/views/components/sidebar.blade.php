@@ -183,6 +183,22 @@
         </a>
 
 
+        {{-- ARCHIVED DATA --}}
+
+        <a
+            href="{{ route('archived.index') }}"
+            class="sidebar-link {{ request()->routeIs('archived.*') ? 'active' : '' }}"
+        >
+
+            <i class="bi bi-archive"></i>
+
+            <span>
+                Archived Data
+            </span>
+
+        </a>
+
+
         {{-- REPORTS --}}
 
         <a

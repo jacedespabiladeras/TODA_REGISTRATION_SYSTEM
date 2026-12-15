@@ -68,7 +68,8 @@ class OperatorController extends Controller
         // Generate auto-incrementing operator ID: OPR-YYYY-XXXX
         $year = now()->year;
         $prefix = "OPR-{$year}-";
-        $latest = Operator::where('operator_id', 'like', $prefix . '%')
+        $latest = Operator::withTrashed()
+            ->where('operator_id', 'like', $prefix . '%')
             ->orderBy('id', 'desc')
             ->first();
 
@@ -134,38 +135,17 @@ class OperatorController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Archive the specified operator record (soft delete).
      */
     public function destroy(Operator $operator)
     {
-        if (auth()->user()->role?->name !== 'admin') {
-            abort(403, 'Unauthorized action. Only administrators can delete records.');
-        }
-
         try {
-            // Check if operator has vehicles assigned
-            if ($operator->vehicles()->count() > 0) {
-                return back()->with('error', 'Cannot delete this operator because they are currently assigned to one or more vehicles. Please remove their assignment first.');
-            }
-
-            // Check if operator is linked to franchises
-            // Operators have a constrained relation in franchises table.
-            $franchiseCount = \DB::table('franchises')->where('operator_id', $operator->id)->count();
-            if ($franchiseCount > 0) {
-                return back()->with('error', 'Cannot delete this operator because they are linked to one or more franchises. Please delete the associated franchises first.');
-            }
-
-            $mtopCount = \DB::table('mtop_applications')->where('operator_id', $operator->id)->count();
-            if ($mtopCount > 0) {
-                return back()->with('error', 'Cannot delete this operator because they have existing MTOP application or permit records.');
-            }
-
             $operator->delete();
 
             return redirect()->route('operators.index')
-                ->with('success', 'Operator deleted successfully.');
+                ->with('success', 'Operator archived successfully. You can restore it anytime from Archived Data.');
         } catch (\Exception $e) {
-            return back()->with('error', 'An error occurred while deleting the operator record: ' . $e->getMessage());
+            return back()->with('error', 'An error occurred while archiving the operator record: ' . $e->getMessage());
         }
     }
 }

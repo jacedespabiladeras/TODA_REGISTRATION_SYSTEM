@@ -93,16 +93,14 @@
                                         <i class="bi bi-pencil-square me-1.5"></i> Edit Franchise
                                     </a>
 
-                                    @if(auth()->user()->role?->name === 'admin')
-                                        <button 
-                                            type="button" 
-                                            class="btn btn-outline-danger" 
-                                            data-bs-toggle="modal" 
-                                            data-bs-target="#deleteFranchiseModal"
-                                        >
-                                            <i class="bi bi-trash me-1.5"></i> Delete Record
-                                        </button>
-                                    @endif
+                                    <button 
+                                        type="button" 
+                                        class="btn btn-outline-warning text-dark" 
+                                        data-bs-toggle="modal" 
+                                        data-bs-target="#archiveFranchiseModal"
+                                    >
+                                        <i class="bi bi-archive me-1.5"></i> Archive Record
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -285,37 +283,35 @@
         </main>
     </div>
 
-    {{-- DELETE CONFIRMATION MODAL --}}
-    @if(auth()->user()->role?->name === 'admin')
-        <div class="modal fade" id="deleteFranchiseModal" tabindex="-1" aria-hidden="true" style="text-align: left;">
-            <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content border-0 shadow-lg">
-                    <div class="modal-header bg-danger text-white">
-                        <h5 class="modal-title d-flex align-items-center gap-2">
-                            <i class="bi bi-exclamation-triangle-fill"></i>
-                            Confirm Delete Franchise
-                        </h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body p-4">
-                        <p class="mb-1">Are you sure you want to delete this franchise record?</p>
-                        <h6 class="text-dark fw-bold">Franchise No: {{ $franchise->franchise_number }}</h6>
-                        <p class="text-muted small mt-2 mb-0">This action cannot be undone and will remove all associated renewal histories.</p>
-                    </div>
-                    <div class="modal-footer bg-light">
-                        <button type="button" class="btn btn-secondary px-3" data-bs-dismiss="modal">Cancel</button>
-                        <form method="POST" action="{{ route('franchises.destroy', $franchise->id) }}" class="d-inline">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger px-3">
-                                Delete
-                            </button>
-                        </form>
-                    </div>
+    {{-- ARCHIVE CONFIRMATION MODAL --}}
+    <div class="modal fade" id="archiveFranchiseModal" tabindex="-1" aria-hidden="true" style="text-align: left;">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title d-flex align-items-center gap-2">
+                        <i class="bi bi-archive-fill"></i>
+                        Confirm Archive Franchise
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="mb-1">Are you sure you want to archive this franchise record?</p>
+                    <h6 class="text-dark fw-bold">Franchise No: {{ $franchise->franchise_number }}</h6>
+                    <p class="text-muted small mt-2 mb-0">This record and its renewal history will be moved to Archived Data and can be restored anytime.</p>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary px-3" data-bs-dismiss="modal">Cancel</button>
+                    <form method="POST" action="{{ route('franchises.destroy', $franchise->id) }}" class="d-inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-warning text-dark fw-semibold px-3">
+                            Archive
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
-    @endif
+    </div>
 
     {{-- SIDEBAR TOGGLE SCRIPT --}}
     <script>

@@ -94,7 +94,8 @@ class DriverController extends Controller
         // Generate auto-incrementing driver ID: DRV-YYYY-XXXX
         $year = now()->year;
         $prefix = "DRV-{$year}-";
-        $latest = Driver::where('driver_id', 'like', $prefix . '%')
+        $latest = Driver::withTrashed()
+            ->where('driver_id', 'like', $prefix . '%')
             ->orderBy('id', 'desc')
             ->first();
 
@@ -162,26 +163,17 @@ class DriverController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Archive the specified driver record (soft delete).
      */
     public function destroy(Driver $driver)
     {
-        if (auth()->user()->role?->name !== 'admin') {
-            abort(403, 'Unauthorized action. Only administrators can delete records.');
-        }
-
         try {
-            // Check if driver has vehicles assigned
-            if ($driver->vehicles()->count() > 0) {
-                return back()->with('error', 'Cannot delete this driver because they are currently assigned to one or more vehicles. Please remove their assignment first.');
-            }
-
             $driver->delete();
 
             return redirect()->route('drivers.index')
-                ->with('success', 'Driver deleted successfully.');
+                ->with('success', 'Driver archived successfully. You can restore it anytime from Archived Data.');
         } catch (\Exception $e) {
-            return back()->with('error', 'An error occurred while deleting the driver record: ' . $e->getMessage());
+            return back()->with('error', 'An error occurred while archiving the driver record: ' . $e->getMessage());
         }
     }
 }

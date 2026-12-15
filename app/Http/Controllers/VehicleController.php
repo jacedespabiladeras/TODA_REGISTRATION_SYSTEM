@@ -107,7 +107,8 @@ class VehicleController extends Controller
         // Generate auto-incrementing vehicle ID: VEH-YYYY-XXXX
         $year = now()->year;
         $prefix = "VEH-{$year}-";
-        $latest = Vehicle::where('vehicle_id', 'like', $prefix . '%')
+        $latest = Vehicle::withTrashed()
+            ->where('vehicle_id', 'like', $prefix . '%')
             ->orderBy('id', 'desc')
             ->first();
 
@@ -173,27 +174,17 @@ class VehicleController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Archive the specified vehicle record (soft delete).
      */
     public function destroy(Vehicle $vehicle)
     {
-        if (auth()->user()->role?->name !== 'admin') {
-            abort(403, 'Unauthorized action. Only administrators can delete records.');
-        }
-
         try {
-            // Check if vehicle has any franchises linked to it
-            $franchiseCount = \DB::table('franchises')->where('vehicle_id', $vehicle->id)->count();
-            if ($franchiseCount > 0) {
-                return back()->with('error', 'Cannot delete this vehicle because it is currently linked to one or more franchises. Please delete the associated franchises first.');
-            }
-
             $vehicle->delete();
 
             return redirect()->route('vehicles.index')
-                ->with('success', 'Vehicle deleted successfully.');
+                ->with('success', 'Vehicle archived successfully. You can restore it anytime from Archived Data.');
         } catch (\Exception $e) {
-            return back()->with('error', 'An error occurred while deleting the vehicle record: ' . $e->getMessage());
+            return back()->with('error', 'An error occurred while archiving the vehicle record: ' . $e->getMessage());
         }
     }
 }

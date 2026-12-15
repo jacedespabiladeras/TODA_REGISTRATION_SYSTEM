@@ -12,6 +12,7 @@ use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TodoController;
 use App\Http\Controllers\MtopApplicationController;
+use App\Http\Controllers\ArchivedDataController;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -275,6 +276,19 @@ Route::middleware(['auth', 'role:admin,staff'])->group(function () {
     Route::patch('/todos/{todo}/toggle', [TodoController::class, 'toggleComplete'])
         ->name('todos.toggle');
 
+
+    /*
+    |--------------------------------------------------------------
+    | ARCHIVED DATA (ADMIN & STAFF: VIEW + RESTORE)
+    |--------------------------------------------------------------
+    */
+
+    Route::get('/archived-data', [ArchivedDataController::class, 'index'])
+        ->name('archived.index');
+
+    Route::patch('/archived-data/{type}/{id}/restore', [ArchivedDataController::class, 'restore'])
+        ->name('archived.restore');
+
 });
 
 
@@ -362,6 +376,16 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::get('/{mtop}/print', [MtopApplicationController::class, 'print'])->name('print');
         Route::delete('/{mtop}', [MtopApplicationController::class, 'destroy'])->name('destroy');
     });
+
+
+    /*
+    |--------------------------------------------------------------
+    | PERMANENT DELETE ARCHIVED DATA (ADMIN ONLY)
+    |--------------------------------------------------------------
+    */
+
+    Route::delete('/archived-data/{type}/{id}/force-delete', [ArchivedDataController::class, 'forceDelete'])
+        ->name('archived.force-delete');
 
 });
 

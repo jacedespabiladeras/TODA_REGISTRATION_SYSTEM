@@ -147,7 +147,8 @@ class FranchiseController extends Controller
         // Generate auto-incrementing Franchise Number: FR-YYYY-XXXX
         $year = now()->year;
         $prefix = "FR-{$year}-";
-        $latest = Franchise::where('franchise_number', 'like', $prefix . '%')
+        $latest = Franchise::withTrashed()
+            ->where('franchise_number', 'like', $prefix . '%')
             ->orderBy('id', 'desc')
             ->first();
 
@@ -230,21 +231,17 @@ class FranchiseController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Archive the specified franchise record (soft delete).
      */
     public function destroy(Franchise $franchise)
     {
-        if (auth()->user()->role?->name !== 'admin') {
-            abort(403, 'Unauthorized action. Only administrators can delete records.');
-        }
-
         try {
             $franchise->delete();
 
             return redirect()->route('franchises.index')
-                ->with('success', 'Franchise deleted successfully.');
+                ->with('success', 'Franchise archived successfully. You can restore it anytime from Archived Data.');
         } catch (\Exception $e) {
-            return back()->with('error', 'An error occurred while deleting the franchise record: ' . $e->getMessage());
+            return back()->with('error', 'An error occurred while archiving the franchise record: ' . $e->getMessage());
         }
     }
 }
