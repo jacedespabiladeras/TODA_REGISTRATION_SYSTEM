@@ -13,6 +13,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TodoController;
 use App\Http\Controllers\MtopApplicationController;
 use App\Http\Controllers\ArchivedDataController;
+use App\Http\Controllers\SmsHistoryController;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -288,6 +289,16 @@ Route::middleware(['auth', 'role:admin,staff'])->group(function () {
 
     Route::patch('/archived-data/{type}/{id}/restore', [ArchivedDataController::class, 'restore'])
         ->name('archived.restore');
+
+
+    /*
+    |--------------------------------------------------------------
+    | SMS NOTIFICATION HISTORY (READ-ONLY FOR ADMIN & STAFF)
+    |--------------------------------------------------------------
+    */
+
+    Route::get('/sms-history', [SmsHistoryController::class, 'index'])
+        ->name('sms.history');
 
 });
 

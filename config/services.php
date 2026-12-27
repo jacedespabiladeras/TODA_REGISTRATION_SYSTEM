@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    'semaphore' => [
+        'api_key' => env('SEMAPHORE_API_KEY'),
+        'sender_name' => env('SEMAPHORE_SENDER_NAME'),
+        'enabled' => filter_var(env('SEMAPHORE_SMS_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
+        'endpoint' => env('SEMAPHORE_ENDPOINT', 'https://api.semaphore.co/api/v4/messages'),
+        'timeout' => (int) env('SEMAPHORE_TIMEOUT', 15),
+    ],
+
 ];

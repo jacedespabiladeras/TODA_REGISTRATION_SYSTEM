@@ -183,6 +183,22 @@
         </a>
 
 
+        {{-- SMS NOTIFICATION HISTORY --}}
+
+        <a
+            href="{{ route('sms.history') }}"
+            class="sidebar-link {{ request()->routeIs('sms.history') ? 'active' : '' }}"
+        >
+
+            <i class="bi bi-chat-left-text"></i>
+
+            <span>
+                SMS History
+            </span>
+
+        </a>
+
+
         {{-- ARCHIVED DATA --}}
 
         <a

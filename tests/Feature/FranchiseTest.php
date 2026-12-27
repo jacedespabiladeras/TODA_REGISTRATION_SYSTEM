@@ -326,7 +326,7 @@ test('franchise renewal hub displays due franchises and audit logs', function ()
         ->assertSee('OR-LOG-8888');
 });
 
-test('staff cannot delete franchise but admin can delete franchise', function () {
+test('staff and admin can archive franchise while only admin can permanently delete archived franchise', function () {
     $franchise = Franchise::create([
         'franchise_number' => 'FR-2026-0001',
         'operator_id' => $this->operator->id,
@@ -336,17 +336,25 @@ test('staff cannot delete franchise but admin can delete franchise', function ()
         'status' => 'active',
     ]);
 
-    // Staff tries to delete -> 403 Forbidden
+    // Staff archives franchise -> soft-deleted (remains in DB)
     $this->actingAs($this->staffUser)
         ->delete(route('franchises.destroy', $franchise->id))
+        ->assertRedirect(route('franchises.index'))
+        ->assertSessionHas('success');
+
+    $this->assertSoftDeleted('franchises', ['id' => $franchise->id]);
+
+    // Staff cannot permanently delete archived franchise -> 403 Forbidden
+    $this->actingAs($this->staffUser)
+        ->delete(route('archived.force-delete', ['type' => 'franchise', 'id' => $franchise->id]))
         ->assertStatus(403);
 
     $this->assertDatabaseHas('franchises', ['id' => $franchise->id]);
 
-    // Admin tries to delete -> Success
+    // Admin permanently deletes archived franchise -> removed from DB
     $this->actingAs($this->adminUser)
-        ->delete(route('franchises.destroy', $franchise->id))
-        ->assertRedirect(route('franchises.index'))
+        ->delete(route('archived.force-delete', ['type' => 'franchise', 'id' => $franchise->id]))
+        ->assertRedirect()
         ->assertSessionHas('success');
 
     $this->assertDatabaseMissing('franchises', ['id' => $franchise->id]);
