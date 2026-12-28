@@ -17,6 +17,12 @@
     </title>
 
     <script>
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+
         (function() {
             var theme = "{{ $userTheme }}";
             document.documentElement.setAttribute('data-theme', theme);
